@@ -100,7 +100,7 @@ rules:
     severity: error
     formats: [oas3]
     given: >-
-      $..[responses][?(@property == "429")][headers][?(@ && (@["X-RateLimit-Limit"] || @["X-RateLimit-Remaining"] || @["X-RateLimit-Reset"] || @["RateLimit-Limit"] || @["RateLimit-Remaining"] || @["RateLimit-Reset"]))]
+      $..[responses][?(@property == "429" && @ && @.headers && (@.headers["X-RateLimit-Limit"] || @.headers["X-RateLimit-Remaining"] || @.headers["X-RateLimit-Reset"] || @.headers["RateLimit-Limit"] || @.headers["RateLimit-Remaining"] || @.headers["RateLimit-Reset"]))][headers]
     then:
       function: schema
       functionOptions:
