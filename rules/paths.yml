@@ -133,13 +133,12 @@ rules:
       - >-
         $.paths[?(@property && @property.match(
         "/(get|post|put|delete|patch)[\/A-Z_\-]?"
-        ))]
+        ))]~
       - >-
         $.paths[?(@property && @property.match(
         "/(create|remove|list)[\/A-Z_\-]?"
-        ))]
+        ))]~
 
     then:
-      field: "@property"
       function: undefined
 
