@@ -7,9 +7,8 @@ rules:
     message: '[RAC_REST_NAME_002] Path "{{property}}" must be kebab-case (e.g., /my-resource-name).'
     severity: warn
     recommended: true
-    given: $.paths[*]
+    given: $.paths[*]~
     then:
-      field: "@property"
       function: pattern
       functionOptions:
         match: "^(\/[a-z0-9-.]+|\/{[a-zA-Z0-9_]+})+$"
@@ -56,9 +55,8 @@ rules:
     severity: hint
     recommended: true
     given: >-
-      $.components.schemas[*]
+      $.components.schemas[*]~
     then:
-      field: "@property"
       function: casing
       functionOptions:
         type: pascal
